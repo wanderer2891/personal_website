@@ -61,7 +61,7 @@ nav ul li a:hover::after{   /* checked */
     width       : 100%;
 }
 .header-text{               /* checked */
-    margin-top  : 20%;
+    margin-top  : 14%;
     font-size   : 30px;
 }
 .header-text h1{            /* checked */
@@ -437,4 +437,132 @@ nav .fas {
     color: #61b752;
     margin-top: -40px;
     display: block;
+}
+
+/* ------------- Prominent portfolio link ------------- */
+nav ul li a.nav-highlight {
+    color: #fff;
+    background: #ff004f;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+nav ul li a.nav-highlight::after {
+    display: none;
+}
+.hero-teaser {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 40px;
+    padding: 20px 28px;
+    background: #ff004f;
+    border-radius: 12px;
+    color: #fff;
+    text-decoration: none;
+    box-shadow: 0 0 25px rgba(255, 0, 79, 0.45);
+    transition: transform 0.4s, box-shadow 0.4s;
+}
+.hero-teaser:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 40px rgba(255, 0, 79, 0.7);
+}
+.teaser-title {
+    font-size: 28px;
+    font-weight: 600;
+}
+.teaser-title i {
+    margin-left: 10px;
+}
+.teaser-text {
+    font-size: 15px;
+    color: #ffe0ea;
+}
+
+/* ------------- Portfolio page (portfolio.html) ------------- */
+.portfolio-page {
+    padding: 40px 10% 60px;
+}
+.portfolio-page .back-link {
+    color: #ababab;
+    text-decoration: none;
+}
+.portfolio-page .back-link:hover {
+    color: #ff004f;
+}
+.portfolio-page .intro {
+    color: #ababab;
+    font-size: 18px;
+    margin-top: 15px;
+    max-width: 800px;
+}
+.project-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-gap: 30px;
+    margin-top: 50px;
+}
+.project-card {
+    background: #262626;
+    border-radius: 10px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.4s, box-shadow 0.4s;
+}
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 25px rgba(255, 0, 79, 0.35);
+}
+.project-card h2 {
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+.project-card p {
+    color: #ababab;
+    font-size: 15px;
+    flex-grow: 1;
+}
+.project-tags {
+    margin: 18px 0;
+}
+.project-tags span {
+    display: inline-block;
+    font-size: 12px;
+    color: #ff004f;
+    border: 1px solid #ff004f;
+    border-radius: 20px;
+    padding: 3px 10px;
+    margin: 0 6px 6px 0;
+}
+.project-links a {
+    color: #fff;
+    text-decoration: none;
+    margin-right: 20px;
+    font-size: 15px;
+}
+.project-links a i {
+    color: #ff004f;
+    margin-right: 6px;
+}
+.project-links a:hover {
+    color: #ff004f;
+}
+
+@media only screen and (max-width: 600px) {
+    .header-text {
+        margin-top: 80%;
+    }
+    .hero-teaser {
+        margin-top: 25px;
+        padding: 14px 18px;
+    }
+    .teaser-title {
+        font-size: 22px;
+    }
+    nav ul li a.nav-highlight {
+        background: #fff;
+        color: #ff004f;
+    }
 }
