@@ -50,6 +50,49 @@
                     </div>
                 </div>
 
+                <!-- ===== PROJECT 2 ===== -->
+                <div class="project-card">
+                    <h2>Energy Storage: Iron-Air 100-Hour Power Block</h2>
+                    <p>This project models a 1.5 MW / 150 MWh (100-hour) iron-air storage power block in MATLAB, Simulink and Simscape. The whole model is generated from MATLAB scripts, nothing is drawn by hand, and it is closed around a supervisory controller. It shows component modeling, system integration through defined bus interfaces, requirement checks, and setup for real-time code generation.</p>
+                    <!-- Full description: collapsed by default, click "Project details" to expand -->
+                    <details class="project-details">
+                        <summary>Project details</summary>
+
+                        <h3>Components modeled</h3>
+                        <ul>
+                            <li>Cell stack reduced-order model: 25 strings of 800 cells. It includes the open-circuit voltage curve, activation, ohmic and transport losses, RC dynamics, hydrogen side reaction and coulombic efficiency. It is available as a native Simulink block or as a Simscape circuit.</li>
+                            <li>Air supply: blower, cathode gas mix (O₂ and H₂ dilution) and humidity.</li>
+                            <li>Electrolyte loop: water balance, KOH concentration, tank level and pump.</li>
+                            <li>Thermal: a 3-node model with dry cooler, fans and heaters, again native or Simscape.</li>
+                            <li>Power conversion: DC/DC converter, inverter and auxiliary loads.</li>
+                            <li>Sensors and controller: first-order sensor lags, and a discrete 10 s controller that handles dispatch, derating and the auxiliary systems.</li>
+                        </ul>
+
+                        <h3>Scenarios (10 days each)</h3>
+                        <ul>
+                            <li>Nominal: delivers 1.5 MW for the full 100 hours at 43.5% round trip, with the stack between 29 and 38 °C. All requirements pass.</li>
+                            <li>Hot (38 °C ambient): 97.8 hours at rated power because of thermal derating, 42.6% round trip. All requirements pass.</li>
+                            <li>Cold (−20 °C ambient): 96.4 hours at rated power, 40.3% round trip. The temperature requirement fails because the stack is still at 8 °C at start, which shows the need for a pre-heat strategy.</li>
+                            <li>Blower fault (65% loss at 40 h): the controller cuts charge power to keep hydrogen below its limit. All requirements pass.</li>
+                        </ul>
+
+                        <p><strong>Engineering takeaways:</strong> discharge heat of about 0.8 MW drives the thermal design. Diluting hydrogen during charge, not supplying oxygen on discharge, sets the blower size. The model verifies against a Simulink-free reference solver in MATLAB and Python, and it includes a fixed-step ERT configuration for C code generation.</p>
+
+                        <p class="project-note">Parameters are estimates from public iron-air chemistry, not vendor data.</p>
+                    </details>
+                    <div class="project-tags">
+                        <span>MATLAB</span>
+                        <span>Simulink</span>
+                        <span>Simscape</span>
+                        <span>Python</span>
+                        <span>Embedded Coder</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/wanderer2891/form_energy" target="_blank"><i class="fab fa-github"></i>GitHub</a>
+                        <a href="https://github.com/wanderer2891/form_energy/archive/HEAD.zip"><i class="fas fa-download"></i>Download ZIP</a>
+                    </div>
+                </div>
+
                 <!-- ===== TEMPLATE: copy this block for a new project, then remove the comment markers =====
                 <div class="project-card">
                     <h2>Project title</h2>
